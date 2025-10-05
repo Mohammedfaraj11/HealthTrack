@@ -1,0 +1,174 @@
+@model HealthTrack.Models.Entities.MedicalVisit
+@{
+    ViewData["Title"] = "إضافة زيارة طبية (مدير)";
+    var record = ViewBag.Record as HealthTrack.Models.Entities.MedicalRecord;
+}
+
+<div class="container py-4" dir="rtl">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0"><i class="fas fa-calendar-plus me-2"></i>إضافة زيارة طبية جديدة (مدير)</h4>
+                    @if (record != null)
+                    {
+                        <p class="mb-0">السجل الطبي: @record.Patient.FullName - السجل رقم @record.Id</p>
+                    }
+                </div>
+                <div class="card-body">
+                    <form asp-action="AddMedicalVisit" method="post">
+                        <input type="hidden" asp-for="MedicalRecordId" />
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <!-- معلومات أساسية -->
+                        <div class="section-header mb-3">
+                            <h5 class="text-primary border-bottom pb-2">
+                                <i class="fas fa-info-circle me-2"></i>معلومات أساسية
+                            </h5>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="VisitDate" class="form-label">تاريخ الزيارة</label>
+                                <input asp-for="VisitDate" class="form-control" type="datetime-local" />
+                                <span asp-validation-for="VisitDate" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <!-- الشكوى والأعراض -->
+                        <div class="section-header mb-3 mt-4">
+                            <h5 class="text-primary border-bottom pb-2">
+                                <i class="fas fa-thermometer-half me-2"></i>الشكوى والأعراض
+                            </h5>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="ChiefComplaint" class="form-label">الشكوى الرئيسية</label>
+                                <input asp-for="ChiefComplaint" class="form-control" placeholder="الشكوى الرئيسية للمريض" />
+                                <span asp-validation-for="ChiefComplaint" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Symptoms" class="form-label">الأعراض</label>
+                                <textarea asp-for="Symptoms" class="form-control" rows="3" placeholder="وصف تفصيلي للأعراض"></textarea>
+                                <span asp-validation-for="Symptoms" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <!-- الفحص السريري -->
+                        <div class="section-header mb-3 mt-4">
+                            <h5 class="text-primary border-bottom pb-2">
+                                <i class="fas fa-stethoscope me-2"></i>الفحص السريري
+                            </h5>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="PhysicalExamination" class="form-label">نتائج الفحص السريري</label>
+                            <textarea asp-for="PhysicalExamination" class="form-control" rows="4" placeholder="نتائج الفحص السريري والعلامات الحيوية"></textarea>
+                            <span asp-validation-for="PhysicalExamination" class="text-danger"></span>
+                        </div>
+
+                        <!-- التشخيص والعلاج -->
+                        <div class="section-header mb-3 mt-4">
+                            <h5 class="text-primary border-bottom pb-2">
+                                <i class="fas fa-diagnoses me-2"></i>التشخيص والعلاج
+                            </h5>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Diagnosis" class="form-label">التشخيص</label>
+                                <textarea asp-for="Diagnosis" class="form-control" rows="3" placeholder="التشخيص الطبي"></textarea>
+                                <span asp-validation-for="Diagnosis" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Treatment" class="form-label">العلاج المقدم</label>
+                                <textarea asp-for="Treatment" class="form-control" rows="3" placeholder="العلاج والإجراءات الطبية المقدمة"></textarea>
+                                <span asp-validation-for="Treatment" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <!-- الوصفات الطبية والطلبات -->
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Prescriptions" class="form-label">الوصفات الطبية</label>
+                                <textarea asp-for="Prescriptions" class="form-control" rows="3" placeholder="الأدوية والوصفات المكتوبة"></textarea>
+                                <span asp-validation-for="Prescriptions" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="LabOrders" class="form-label">طلبات التحاليل</label>
+                                <textarea asp-for="LabOrders" class="form-control" rows="3" placeholder="التحاليل والفحوصات المطلوبة"></textarea>
+                                <span asp-validation-for="LabOrders" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <!-- تعليمات المتابعة -->
+                        <div class="section-header mb-3 mt-4">
+                            <h5 class="text-primary border-bottom pb-2">
+                                <i class="fas fa-clipboard-list me-2"></i>تعليمات المتابعة
+                            </h5>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="FollowUpInstructions" class="form-label">تعليمات المتابعة</label>
+                            <textarea asp-for="FollowUpInstructions" class="form-control" rows="3" placeholder="تعليمات للمريض حول المتابعة والعناية"></textarea>
+                            <span asp-validation-for="FollowUpInstructions" class="text-danger"></span>
+                        </div>
+
+                        <!-- ملاحظات إضافية -->
+                        <div class="section-header mb-3 mt-4">
+                            <h5 class="text-primary border-bottom pb-2">
+                                <i class="fas fa-sticky-note me-2"></i>ملاحظات إضافية
+                            </h5>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Notes" class="form-label">ملاحظات</label>
+                            <textarea asp-for="Notes" class="form-control" rows="3" placeholder="أي ملاحظات إضافية من الطبيب"></textarea>
+                            <span asp-validation-for="Notes" class="text-danger"></span>
+                        </div>
+
+                        <!-- تنبيه مهم -->
+                        <div class="alert alert-warning" role="alert">
+                            <h6 class="alert-heading">
+                                <i class="fas fa-exclamation-triangle me-2"></i>تنبيه مهم
+                            </h6>
+                            <p class="mb-0">
+                                تأكد من دقة جميع المعلومات المدخلة. هذه الزيارة ستضاف للسجل الطبي للمريض وستكون متاحة للاطلاع عليها.
+                            </p>
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                            <a asp-action="ViewMedicalRecord" asp-route-id="@Model.MedicalRecordId" class="btn btn-secondary me-md-2">
+                                <i class="fas fa-arrow-left me-2"></i>إلغاء
+                            </a>
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-save me-2"></i>حفظ الزيارة الطبية
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.section-header h5 {
+    position: relative;
+}
+
+.section-header h5::before {
+    content: "";
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 50px;
+    height: 2px;
+    background: linear-gradient(90deg, #007bff, transparent);
+}
+</style>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
