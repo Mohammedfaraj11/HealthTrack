@@ -1,2 +1,0 @@
-- [x] إضافة app.UseStaticFiles() في Program.cs بعد app.UseHttpsRedirection()
-- [ ] تشغيل التطبيق والتحقق من ظهور الأيقونات
